@@ -33,7 +33,7 @@ x-op-app: &app
 
 services:
   db:
-    image: pgvector/pgvector:pg${POSTGRES_VERSION:-18}-bookworm
+    image: openproject/postgres:${POSTGRES_VERSION:-18}
     <<: *restart_policy
     stop_grace_period: "3s"
     volumes:

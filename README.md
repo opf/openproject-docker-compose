@@ -238,7 +238,7 @@ worker:
 
 ## PostgreSQL 18 upgrade
 
-The database now defaults to `pgvector/pgvector:pg18-bookworm`. Existing databases require an explicit major-version upgrade; changing the image tag does not upgrade their data.
+The database now defaults to `openproject/postgres:18`. Existing databases require an explicit major-version upgrade; changing the image tag does not upgrade their data.
 
 Follow the [PostgreSQL 18 migration guide](https://www.openproject.org/docs/installation-and-operations/misc/migration-to-postgresql18/) before updating.
 
@@ -249,9 +249,8 @@ To retain an existing PostgreSQL 17 database, set `POSTGRES_VERSION=17` and add 
 ```yaml
 services:
   db:
-    image: postgres:17
     volumes: !override
       - "${PGDATA:-pgdata}:/var/lib/postgresql/data"
 ```
 
-This retains the previous image and storage layout. The version variable alone does not restore the old layout. See the migration guide for adding pgvector to an existing database.
+This retains the previous storage layout. The version variable alone does not restore it.
