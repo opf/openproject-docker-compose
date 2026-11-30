@@ -238,7 +238,7 @@ worker:
 
 ## PostgreSQL 18 upgrade
 
-The database now defaults to `pgvector/pgvector:pg18-bookworm`. Fresh databases enable `vector` automatically. Existing databases require an explicit major-version upgrade; changing the image tag does not upgrade their data.
+The database now defaults to `pgvector/pgvector:pg18-bookworm`. Existing databases require an explicit major-version upgrade; changing the image tag does not upgrade their data.
 
 Follow the [PostgreSQL 18 migration guide](https://www.openproject.org/docs/installation-and-operations/misc/migration-to-postgresql18/) before updating.
 
