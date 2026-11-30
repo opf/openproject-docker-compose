@@ -9,7 +9,7 @@ volumes:
 x-op-restart-policy: &restart_policy
   restart: unless-stopped
 x-op-image: &image
-  image: openproject/openproject:${TAG:-17-slim}
+  image: openproject/openproject:${TAG:-18-slim}
 x-op-app: &app
   <<: [*image, *restart_policy]
   environment:
@@ -23,8 +23,8 @@ x-op-app: &app
     OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__URL: "${COLLABORATIVE_SERVER_URL:-wss://${OPENPROJECT_HOST__NAME}/hocuspocus}"
     OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__SECRET: "${COLLABORATIVE_SERVER_SECRET:-OVERRIDE_ME_PLEASE}"
     DATABASE_URL: "${DATABASE_URL:-postgres://postgres:p4ssw0rd@db/openproject?pool=20&encoding=unicode&reconnect=true}"
-    RAILS_MIN_THREADS: ${RAILS_MIN_THREADS:-4}
-    RAILS_MAX_THREADS: ${RAILS_MAX_THREADS:-16}
+    RAILS_MIN_THREADS: ${RAILS_MIN_THREADS:-5}
+    RAILS_MAX_THREADS: ${RAILS_MAX_THREADS:-5}
     # set to true to enable the email receiving feature. See ./docker/cron for more options
     IMAP_ENABLED: "${IMAP_ENABLED:-false}"
     SECRET_KEY_BASE: "${SECRET_KEY_BASE:-OVERWRITE_ME}"
@@ -33,17 +33,11 @@ x-op-app: &app
 
 services:
   db:
-    # The default here should really be 17 but is still 13 as to not break existing setups.
-    # New installations using the provided .env.example will use 17 to begin with.
-    # The default here will change to 17 as well with the next major update (18).
-    #
-    # Refer to the docs on how to upgrade to postgres 17 before then:
-    #   https://www.openproject.org/docs/installation-and-operations/misc/migration-to-postgresql17/
-    image: postgres:${POSTGRES_VERSION:-13}
+    image: openproject/postgres:${POSTGRES_VERSION:-18}
     <<: *restart_policy
     stop_grace_period: "3s"
     volumes:
-      - "${PGDATA:-pgdata}:/var/lib/postgresql/data"
+      - "${PGDATA:-pgdata}:/var/lib/postgresql"
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-p4ssw0rd}
       POSTGRES_DB: openproject
@@ -130,7 +124,7 @@ services:
       - backend
 
   hocuspocus:
-    image: openproject/hocuspocus:17.9.7
+    image: openproject/hocuspocus:18.0.0
     environment:
       SECRET: ${COLLABORATIVE_SERVER_SECRET:-OVERRIDE_ME_PLEASE}
       OPENPROJECT_URL: "${OPENPROJECT_URL:-http://web:8080}"

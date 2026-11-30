@@ -12,7 +12,7 @@ This repository contains the installation method for OpenProject using Docker Co
 First, you must clone the [openproject-docker-compose](https://github.com/opf/openproject-docker-compose) repository:
 
 ```shell
-git clone https://github.com/opf/openproject-docker-compose.git --depth=1 --branch=stable/17 openproject
+git clone https://github.com/opf/openproject-docker-compose.git --depth=1 --branch=stable/18 openproject
 ```
 
 Copy the example `.env` file and edit any values you want to change:
@@ -149,45 +149,17 @@ In order to install or change to BIM inside a Docker environment, please navigat
 
 Retrieve any changes from the `openproject-docker-compose` repository:
 
-    git pull origin stable/17
+    git pull origin stable/18
 
-Build the control plane:
-
-    docker-compose -f docker-compose.yml -f docker-compose.control.yml build
-
-Take a backup of your existing postgresql data and openproject assets:
-
-    docker-compose -f docker-compose.yml -f docker-compose.control.yml run backup
-
-Run the upgrade:
-
-    docker-compose -f docker-compose.yml -f docker-compose.control.yml run upgrade
+When upgrading from OpenProject 17, follow the [PostgreSQL 18 upgrade](#postgresql-18-upgrade) instructions first.
 
 Relaunch the containers, ensure you are pulling to use the latest version of the Docker images:
 
     docker compose up -d --build --pull always
 
-
-
 ## Backup
 
-Switch off your current installation:
-
-    docker-compose down
-
-Build the control scripts:
-
-    docker-compose -f docker-compose.yml -f docker-compose.control.yml build
-
-Take a backup of your existing PostgreSQL data and OpenProject assets:
-
-    docker-compose -f docker-compose.yml -f docker-compose.control.yml run backup
-
-Restart your OpenProject installation
-
-    docker-compose up -d
-
-
+Create backups of the database and attachments from within OpenProject, using the administration UI or the API. See the [backup documentation](https://www.openproject.org/docs/system-admin-guide/backup/).
 
 ## Uninstall
 
@@ -235,3 +207,22 @@ worker:
   dns:
     - "Your DNS IP" # OR add a public DNS resolver like 8.8.8.8
 ```
+
+## PostgreSQL 18 upgrade
+
+The database now defaults to `openproject/postgres:18`. Existing databases require an explicit major-version upgrade; changing the image tag does not upgrade their data.
+
+Follow the [PostgreSQL 18 migration guide](https://www.openproject.org/docs/installation-and-operations/misc/migration-to-postgresql18/) before updating.
+
+The host-side `PGDATA` setting still selects the persistent volume or directory. The container mount is now `/var/lib/postgresql`, with the cluster stored in `18/docker` below it.
+
+To retain an existing PostgreSQL 17 database, set `POSTGRES_VERSION=17` and add this `docker-compose.override.yml` (Compose 2.24.4 or newer):
+
+```yaml
+services:
+  db:
+    volumes: !override
+      - "${PGDATA:-pgdata}:/var/lib/postgresql/data"
+```
+
+This retains the previous storage layout. The version variable alone does not restore it.
