@@ -9,7 +9,7 @@ volumes:
 x-op-restart-policy: &restart_policy
   restart: unless-stopped
 x-op-image: &image
-  image: openproject/openproject:${TAG:-17-slim}
+  image: openproject/openproject:${TAG:-18-slim}
 x-op-app: &app
   <<: [*image, *restart_policy]
   environment:
@@ -121,7 +121,7 @@ services:
       - backend
 
   hocuspocus:
-    image: openproject/hocuspocus:17.9.7
+    image: openproject/hocuspocus:18.0.0
     environment:
       SECRET: ${COLLABORATIVE_SERVER_SECRET:-OVERRIDE_ME_PLEASE}
       OPENPROJECT_URL: "${OPENPROJECT_URL:-http://web:8080}"
