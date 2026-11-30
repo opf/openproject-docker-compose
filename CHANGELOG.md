@@ -2,7 +2,7 @@
 
 ## PostgreSQL 18
 
-New databases use `openproject/postgres:18`. The container storage mount changes to `/var/lib/postgresql`; the host-side `PGDATA` setting keeps its meaning.
+New databases use `openproject/postgres:18`. The database volume is now mounted at `/var/lib/postgresql` instead of `/var/lib/postgresql/data`.
 
 Existing databases require an explicit upgrade. To stay on PostgreSQL 17, use the [mount override](README.md#postgresql-18-upgrade). Setting `POSTGRES_VERSION=17` alone is insufficient.
 
