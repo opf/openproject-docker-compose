@@ -151,43 +151,15 @@ Retrieve any changes from the `openproject-docker-compose` repository:
 
     git pull origin stable/18
 
-Build the control plane:
-
-    docker-compose -f docker-compose.yml -f docker-compose.control.yml build
-
-Take a backup of your existing postgresql data and openproject assets:
-
-    docker-compose -f docker-compose.yml -f docker-compose.control.yml run backup
-
-Run the upgrade:
-
-    docker-compose -f docker-compose.yml -f docker-compose.control.yml run upgrade
+When upgrading from OpenProject 17, follow the [PostgreSQL 18 upgrade](#postgresql-18-upgrade) instructions first.
 
 Relaunch the containers, ensure you are pulling to use the latest version of the Docker images:
 
     docker compose up -d --build --pull always
 
-
-
 ## Backup
 
-Switch off your current installation:
-
-    docker-compose down
-
-Build the control scripts:
-
-    docker-compose -f docker-compose.yml -f docker-compose.control.yml build
-
-Take a backup of your existing PostgreSQL data and OpenProject assets:
-
-    docker-compose -f docker-compose.yml -f docker-compose.control.yml run backup
-
-Restart your OpenProject installation
-
-    docker-compose up -d
-
-
+Create backups of the database and attachments from within OpenProject, using the administration UI or the API. See the [backup documentation](https://www.openproject.org/docs/system-admin-guide/backup/).
 
 ## Uninstall
 
