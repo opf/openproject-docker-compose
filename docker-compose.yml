@@ -124,7 +124,7 @@ services:
       - backend
 
   hocuspocus:
-    image: openproject/hocuspocus:18.0.1
+    image: openproject/hocuspocus:18.0.2
     environment:
       SECRET: ${COLLABORATIVE_SERVER_SECRET:-OVERRIDE_ME_PLEASE}
       OPENPROJECT_URL: "${OPENPROJECT_URL:-http://web:8080}"
